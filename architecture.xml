@@ -1,0 +1,318 @@
+<mxfile host="app.diagrams.net" modified="2026-11-14T20:00:00.000Z" agent="Gemini" version="24.7.17" type="device">
+  <diagram id="isaacsim-gemini-overall-architecture" name="IsaacSim_Gemini Overall Architecture">
+    <mxGraphModel dx="1900" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1860" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== TITLE BANNER ==================== -->
+        <mxCell id="title_banner" value="&lt;b&gt;IsaacSim_Gemini: Cross-OS Physical AI &amp;amp; Agentic TAMP / STAMP Multi-Robot Architecture&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#cbd5e1;&quot;&gt;NVIDIA Isaac Sim 6.0 (Windows 11) &amp;bull; MuJoCo 3.x (WSL2) &amp;bull; FastDDS Unicast &amp;bull; ROS 2 Jazzy &amp;bull; Gemini-4-Hydrogen / Gemini-4-Neon / 3.8 Flash / ER2 / Decisions API &amp;bull; React 19 Digital Twin&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#334155;fontColor=#ffffff;fontSize=15;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1800" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 1: OPERATOR, WEB DIGITAL TWIN & CLOUD LITE-SIM ==================== -->
+        <mxCell id="z1_bg" value="&lt;b&gt;1. Operator &amp;amp; Web Control Plane (Windows 11 + GCP Cloud Run)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f7ff;strokeColor=#3b82f6;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=13;fontColor=#1d4ed8;fontFamily=Helvetica;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="85" width="450" height="505" as="geometry" />
+        </mxCell>
+
+        <mxCell id="web_gui" value="&lt;b&gt;React 19 + @xyflow/react v12 Digital Twin&lt;/b&gt;&lt;br&gt;&lt;i&gt;gemini_web_gui/ (:5173 Vite UI)&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; &lt;b&gt;VisualWorkflowBuilder&lt;/b&gt;: 0-Token DAG execution&lt;br&gt;&amp;nbsp;&amp;nbsp;(IDLE &amp;rarr; STAGED_PRE_GATE &amp;rarr; WAITING_MUTEX &amp;rarr; EXECUTING)&lt;br&gt;&amp;bull; &lt;b&gt;AgentWorkflowGraph &amp;amp; SceneMap&lt;/b&gt;: Live 2D/3D /tf view&lt;br&gt;&amp;bull; &lt;b&gt;GanttChart &amp;amp; SystemMonitor&lt;/b&gt;: Token/latency/cost KPIs&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="50" y="128" width="410" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="express_srv" value="&lt;b&gt;Express Control Bridge&lt;/b&gt;&lt;br&gt;&lt;i&gt;gemini_web_gui/server.cjs (:3001)&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; REST: /api/start, /api/stop, /api/reset&lt;br&gt;&amp;bull; SSE: /api/logs (WSL2 stdout stream)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="50" y="280" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="win_launchers" value="&lt;b&gt;Windows Launchers&lt;/b&gt;&lt;br&gt;&lt;i&gt;scripts/launcher.bat&lt;br&gt;start_dashboard.bat&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;Modes 1&amp;ndash;4 CLI Menu&lt;br&gt;+ WSL2 bringup trigger" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="295" y="280" width="165" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fast_sim_web" value="&lt;b&gt;Standalone 3D Lite-Mode Browser Sim (Private GCP Cloud Run)&lt;/b&gt;&lt;br&gt;&lt;i&gt;fast_sim_web/ (Three.js + Express :8080 &amp;bull; asia-northeast3)&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; &lt;b&gt;workcellPlanner.ts &amp;amp; fr3Kinematics.ts&lt;/b&gt;: Lazy-DaSH RCPSP + capsule collision&lt;br&gt;&amp;bull; &lt;b&gt;HypergraphView &amp;amp; TpgGanttChart&lt;/b&gt;: Real-time execution graph &amp;amp; Pareto curves&lt;br&gt;&amp;bull; &lt;b&gt;UrdfRobotLoader &amp;amp; WarehouseProps&lt;/b&gt;: Pooled FR3 STL, Mobile Manipulators &amp;amp; AS/RS&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#065f46;" vertex="1" parent="1">
+          <mxGeometry x="50" y="400" width="410" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 2: WINDOWS 11 ISAAC SIM 6.0 ==================== -->
+        <mxCell id="z2_bg" value="&lt;b&gt;2. NVIDIA Isaac Sim 6.0 / Kit 110 (Windows 11 Host)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=13;fontColor=#15803d;fontFamily=Helvetica;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="615" width="450" height="420" as="geometry" />
+        </mxCell>
+
+        <mxCell id="isaac_scenes" value="&lt;b&gt;OpenUSD Workcell Scenes (PhysX 5 GPU + RTX)&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; &lt;b&gt;Mode 1&lt;/b&gt; (&lt;i&gt;three_robot_tower.py&lt;/i&gt;): 3x FR3 cooperative tower stacking&lt;br&gt;&amp;bull; &lt;b&gt;Mode 2&lt;/b&gt; (&lt;i&gt;conveyor_dual_robot.py&lt;/i&gt;): 2x FR3 Flying Grasp + 0.8m LongBar&lt;br&gt;&amp;bull; &lt;b&gt;Mode 3&lt;/b&gt; (&lt;i&gt;assembly_dual_robot.py&lt;/i&gt;): 3D lofted garment/towel folding + soft&lt;br&gt;&amp;nbsp;&amp;nbsp;bodies, IsaacLab deformables, invisible 24mm colliders &amp;amp; TCP latching&lt;br&gt;&amp;bull; &lt;b&gt;Mode 4&lt;/b&gt; (&lt;i&gt;run_industrial_mobile_manipulator.py&lt;/i&gt;): Nova Carter + FR3&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="50" y="655" width="410" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="isaac_omnigraph" value="&lt;b&gt;OmniGraph ROS 2 Bridge (/ActionGraph)&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; &lt;i&gt;tinyxml2.dll&lt;/i&gt; preload + &lt;i&gt;useFabricSceneDelegate=true&lt;/i&gt;&lt;br&gt;&amp;bull; No native &lt;i&gt;rclpy.Node&lt;/i&gt; (prevents dual FastDDS crash)&lt;br&gt;&amp;bull; IsaacArticulationController + ComputeTF + PublishClock&lt;br&gt;&amp;bull; SubscribeAction (/gemini/action) + /reset_simulation&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="50" y="835" width="245" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="isaac_cameras" value="&lt;b&gt;RTX Sensors &amp;amp; PiP&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;bull; Overhead RGB-D&lt;br&gt;&amp;nbsp;&amp;nbsp;(&lt;i&gt;--enable-cameras&lt;/i&gt;)&lt;br&gt;&amp;bull; Eye-in-Hand Wrist&lt;br&gt;&amp;nbsp;&amp;nbsp;Cameras (PiP)&lt;br&gt;&amp;bull; DLSS Performance&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="310" y="835" width="150" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CROSS-OS BRIDGE COLUMN ==================== -->
+        <mxCell id="bridge_bg" value="&lt;b&gt;Cross-OS Bridge&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Hyper-V vEthernet (WSL)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=2;verticalAlign=top;align=center;spacingTop=10;fontSize=12;fontColor=#b45309;fontFamily=Helvetica;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="505" y="85" width="205" height="950" as="geometry" />
+        </mxCell>
+
+        <mxCell id="br_rosbridge" value="&lt;b&gt;rosbridge_websocket&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px;&quot;&gt;ws://localhost:9090&lt;/font&gt;&lt;hr size=&quot;1&quot;&gt;DAG Primitives &amp;harr; ROS 2&lt;br&gt;Live /tf &amp;amp; Metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="520" y="150" width="175" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="br_wsl_spawn" value="&lt;b&gt;WSL2 Process Bridge&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;Courier New&quot; style=&quot;font-size:10px;&quot;&gt;wsl.exe &amp;rarr; bringup.bash&lt;/font&gt;&lt;hr size=&quot;1&quot;&gt;Syncs wsl_ws/src &amp;rarr;&lt;br&gt;~/catkin_ws (rsync)&lt;br&gt;+ Streams SSE Logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="520" y="290" width="175" height="125" as="geometry" />
+        </mxCell>
+
+        <mxCell id="br_fastdds" value="&lt;b&gt;FastDDS Unicast UDP&lt;/b&gt;&lt;br&gt;&lt;i&gt;setup_fastdds_wsl.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;bull; rmw_fastrtps_cpp&lt;br&gt;&amp;bull; &amp;lt;initialPeersList&amp;gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;(Win IP &amp;harr; WSL2 IP)&lt;br&gt;&amp;bull; Bypasses Hyper-V&lt;br&gt;&amp;nbsp;&amp;nbsp;multicast block&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=2;fontSize=11;fontFamily=Helvetica;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="520" y="655" width="175" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="br_watchdog" value="&lt;b&gt;FastDDS Watchdog&lt;/b&gt;&lt;br&gt;&lt;i&gt;fastdds_watchdog.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;Monitors /clock &amp;amp; /tf&lt;br&gt;discovery continuity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="520" y="850" width="175" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 3: WSL2 UBUNTU 24.04 ROS 2 JAZZY + ATAMP + MUJOCO ==================== -->
+        <mxCell id="z3_bg" value="&lt;b&gt;3. WSL2 Ubuntu 24.04 &amp;mdash; ROS 2 Jazzy + ATAMP / STAMP Intelligence + MuJoCo 3.x&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=13;fontColor=#1e293b;fontFamily=Helvetica;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="735" y="85" width="630" height="950" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-container 3A: Neuro-Symbolic VLA & ATAMP Planning -->
+        <mxCell id="z3a_bg" value="&lt;b&gt;3A. Neuro-Symbolic VLA &amp;amp; Task Planning (google-genai)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#6366f1;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;fontSize=12;fontColor=#4338ca;fontFamily=Helvetica;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="755" y="130" width="590" height="305" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gemini_cloud" value="&lt;b&gt;Google Gemini Cloud (4-Model + Decisions)&lt;/b&gt;&lt;br&gt;&lt;i&gt;google-genai &amp;ge;3.2 &amp;amp; v1beta/decisions&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Gemini-4-Hydrogen&lt;/b&gt; (TAMP) &amp;bull; &lt;b&gt;Gemini-4-Neon&lt;/b&gt; (Hard TAMP)&lt;br&gt;&lt;b&gt;Gemini 3.8 Flash&lt;/b&gt; (Fast) &amp;bull; &lt;b&gt;Robotics ER2&lt;/b&gt; (Spatial)&lt;br&gt;&lt;b&gt;gemini-decision-1&lt;/b&gt; ($0.10/1M &amp;bull; 0 out tokens)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4f46e5;strokeColor=#312e81;strokeWidth=2;fontSize=11;fontFamily=Helvetica;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="775" y="165" width="270" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="model_router" value="&lt;b&gt;HeterogeneousModelRouter&lt;/b&gt;&lt;br&gt;&lt;i&gt;src/planner/model_router.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;3.8 Flash &amp;rarr; Gemini-4-Hydrogen &amp;rarr; Gemini-4-Neon&lt;br&gt;on gate rejections, clutter, or Tier-2 faults&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6366f1;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="165" width="260" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vla_node" value="&lt;b&gt;GeminiRoboticsNode / ConveyorGeminiNode&lt;/b&gt;&lt;br&gt;&lt;i&gt;gemini_robotics_node.py &amp;bull; conveyor_gemini_node.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; Multi-turn VLA loop (_run_agentic_task)&lt;br&gt;&amp;bull; Tool calls: pick, place, dual_arm_*, go_home&lt;br&gt;&amp;bull; Prompts &amp;amp; deformable tension offsets&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="775" y="285" width="315" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dag_mon" value="&lt;b&gt;DAG Gen &amp;amp; Telemetry&lt;/b&gt;&lt;br&gt;&lt;i&gt;workflow_generator.py &amp;bull; monitoring_agent&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;font-size:10px;&quot;&gt;&amp;bull; Synthesizes React Flow DAGs&lt;br&gt;&amp;bull; &lt;b&gt;gemini-decision-1&lt;/b&gt; triage &amp;rarr; 3.8 Flash / Neon&lt;br&gt;&amp;bull; model_comparator.py 4-Model KPIs&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6366f1;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e1b4b;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="285" width="220" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-container 3B: Pre-Flight Safety Shield, RCPSP Scheduler & Recovery -->
+        <mxCell id="z3b_bg" value="&lt;b&gt;3B. ATAMP / STAMP Safety Shield, Contention Scheduler &amp;amp; 0-Token Recovery&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0d9488;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;fontSize=12;fontColor=#0f766e;fontFamily=Helvetica;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="755" y="455" width="590" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell id="safety_gate" value="&lt;b&gt;PreFlightGate &amp;amp; RuleBasedTaskVerifier&lt;/b&gt;&lt;br&gt;&lt;i&gt;src/shield/pre_flight_gate.py &amp;bull; rule_based_verifier.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; Reachability [150, 850]mm &amp;amp; IK residual &amp;le; 15mm&lt;br&gt;&amp;bull; CoM overhang margin &amp;amp; Swept-Volume AABB&lt;br&gt;&amp;bull; Bimanual promotion &amp;amp; tension guardrails&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0d9488;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#115e59;" vertex="1" parent="1">
+          <mxGeometry x="775" y="490" width="275" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="writeback_loop" value="&lt;b&gt;WriteBackPlannerLoop&lt;/b&gt;&lt;br&gt;&lt;i&gt;GateRejectionCertificate&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;Structured mm repair hints&lt;br&gt;(&amp;le; 3 bounded retries) on&lt;br&gt;COM / IK / SWEPT faults" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#991b1b;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="490" width="260" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rcpsp_sched" value="&lt;b&gt;ContentionAwareWavefrontScheduler&lt;/b&gt;&lt;br&gt;&lt;i&gt;src/scheduler/rcpsp_wavefront.py &amp;bull; MutexProfileStore&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;bull; Empirical layer timing write-back&lt;br&gt;&amp;bull; Pre-stages arms at STAGED_PRE_GATE&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#115e59;" vertex="1" parent="1">
+          <mxGeometry x="775" y="618" width="275" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fault_recovery" value="&lt;b&gt;FaultClassifier &amp;amp; SubgraphPatcher&lt;/b&gt;&lt;br&gt;&lt;i&gt;src/recovery/{fault_classifier,subgraph_patcher}.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;bull; Tier-1 Pose-Slip: 0-Token 3-node splice&lt;br&gt;&amp;bull; Tier-2 Collapse: Escalate to full replan&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#ea580c;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#9a3412;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="618" width="260" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-container 3C: ROS 2 Control, Kinematics & MuJoCo 3.x WSL2 Backend -->
+        <mxCell id="z3c_bg" value="&lt;b&gt;3C. 50 Hz Multi-Arm Control, Vision Grounding &amp;amp; WSL2 MuJoCo 3.x Simulator&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;fontSize=12;fontColor=#1d4ed8;fontFamily=Helvetica;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="755" y="755" width="590" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="multi_ctrl" value="&lt;b&gt;MultiRobotController &amp;amp; ConveyorDualController&lt;/b&gt;&lt;br&gt;&lt;i&gt;50 Hz Control FSM (multi_robot_controller.py &amp;bull; conveyor_dual_controller.py)&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; 7-DOF DLS IK + null-space posture + SLERP (&lt;i&gt;kinematics.py&lt;/i&gt;)&lt;br&gt;&amp;bull; &lt;i&gt;center_occupied_by&lt;/i&gt; central mutex + Mode 3 direct HOVER_PLACE&lt;br&gt;&amp;bull; Quintic bimanual closed-chain &amp;amp; dynamic conveyor feedforward&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="775" y="790" width="350" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vision_node" value="&lt;b&gt;VisionTrackerNode&lt;/b&gt;&lt;br&gt;&lt;i&gt;vision_tracker_node.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;RGB-D object grounding&lt;br&gt;&amp;rarr; /gemini/vision_tracked_objects" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="790" width="185" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mujoco_sim" value="&lt;b&gt;WSL2-Native MuJoCo 3.x Simulator (Alternate CPU/WSLg Backend)&lt;/b&gt;&lt;br&gt;&lt;i&gt;mujoco_sim_node.py &amp;bull; mujoco_env.py &amp;bull; stamp/mujoco_env &amp;bull; launcher_mujoco.sh&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; &amp;lt;0.1s cold start, 2500+ Hz physics, authentic FR3 STL collision meshes + gravcomp=1&lt;br&gt;&amp;bull; Parity ROS 2 topics (/clock, /tf, /fr3_*/joint_states) + LIBERO BDDL &amp;amp; robomimic HDF5 export&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#ea580c;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#7c2d12;" vertex="1" parent="1">
+          <mxGeometry x="775" y="915" width="550" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE 4: ROS 2 GRAPH, CONFIG, BENCHMARKS & DUAL-GITHUB HYGIENE ==================== -->
+        <mxCell id="z4_bg" value="&lt;b&gt;4. ROS 2 Graph Contracts, Research Benchmarks &amp;amp; Repo Governance&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=13;fontColor=#854d0e;fontFamily=Helvetica;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="85" width="440" height="950" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ros_bus" value="&lt;b&gt;ROS 2 Jazzy Topic &amp;amp; Service Bus (use_sim_time=True)&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;font-family:Courier New;font-size:10px;&quot;&gt;&lt;b&gt;Sim State:&lt;/b&gt;&lt;br&gt;&amp;nbsp;/clock, /tf, /fr3_{1..3}/joint_states&lt;br&gt;&amp;nbsp;/overhead_camera/{rgb,depth,camera_info}&lt;br&gt;&lt;b&gt;Control &amp;amp; VLA:&lt;/b&gt;&lt;br&gt;&amp;nbsp;/fr3_{1..3}/joint_commands&lt;br&gt;&amp;nbsp;/gemini/{custom_goal,action,action_result}&lt;br&gt;&amp;nbsp;/gemini/{plan_task,detect_objects,describe_scene}&lt;br&gt;&amp;nbsp;/reset_simulation, /multi_robot/robot_metrics&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="130" width="400" height="245" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ws_registry" value="&lt;b&gt;Canonical Workcell Registry &amp;amp; State&lt;/b&gt;&lt;br&gt;&lt;i&gt;workspace_config.py &amp;bull; workspace_state.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; WORKCELL_MODES (Modes 1&amp;ndash;4 robot bases, table Z)&lt;br&gt;&amp;bull; MODE3_DEFORMABLE_SPECS &amp;amp; live /tf entity cache&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ca8a04;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="395" width="400" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="benchmarks" value="&lt;b&gt;Benchmarks, Ablations &amp;amp; Verification Suites&lt;/b&gt;&lt;br&gt;&lt;i&gt;private/research/{scripts,tests} &amp;bull; wsl_ws/test/&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; &lt;b&gt;ExperimentRunner / Ablations&lt;/b&gt;: Scenarios S1&amp;ndash;S7,&lt;br&gt;&amp;nbsp;&amp;nbsp;M0&amp;ndash;M3 matrices &amp;amp; LaTeX paper table exports&lt;br&gt;&amp;bull; &lt;b&gt;STAMP HTTP API&lt;/b&gt;: /plan, /verify, /feedback&lt;br&gt;&amp;bull; &lt;b&gt;Automated CI&lt;/b&gt;: 64 pytest (IK, Verifier, STAMP,&lt;br&gt;&amp;nbsp;&amp;nbsp;MuJoCo, Mode 3 TAMP) + vitest (fast_sim_web)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#a16207;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#713f12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="560" width="400" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dual_git" value="&lt;b&gt;Dual-GitHub Boundary &amp;amp; Secrets Hygiene&lt;/b&gt;&lt;br&gt;&lt;i&gt;sync_dual_github.py &amp;bull; pre_commit_sanitize.py&lt;/i&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;&quot;&gt;&amp;bull; &lt;b&gt;origin (Public OSS)&lt;/b&gt;: 4 core pillars (Modes 1 &amp;amp; 4,&lt;br&gt;&amp;nbsp;&amp;nbsp;MuJoCo bridge, Web GUI, FastDDS scripts)&lt;br&gt;&amp;bull; &lt;b&gt;research (Private)&lt;/b&gt;: private/research/, fast_sim_web/&lt;br&gt;&amp;bull; &lt;b&gt;private/.env&lt;/b&gt;: API keys strictly excluded from git&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#0f172a;strokeWidth=1.5;fontSize=11;fontFamily=Helvetica;fontColor=#f8fafc;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="815" width="400" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EDGES / CONNECTIONS ==================== -->
+
+        <!-- Web GUI <-> rosbridge & Express -->
+        <mxCell id="e_gui_rosbridge" value="ws://9090" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=10;fontColor=#1d4ed8;fontFamily=Helvetica;" edge="1" parent="1" source="web_gui" target="br_rosbridge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_gui_srv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;strokeWidth=1.5;startArrow=block;startFill=1;endArrow=block;endFill=1;" edge="1" parent="1" source="web_gui" target="express_srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_srv_wsl" value="REST + SSE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d97706;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=10;fontColor=#b45309;fontFamily=Helvetica;" edge="1" parent="1" source="express_srv" target="br_wsl_spawn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_launcher_srv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1" source="win_launchers" target="express_srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_launcher_isaac" value="Launches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16a34a;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;fontSize=10;fontColor=#15803d;fontFamily=Helvetica;" edge="1" parent="1" source="win_launchers" target="isaac_scenes">
+          <mxGeometry x="-0.15" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="490" y="330" />
+              <mxPoint x="490" y="713" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Isaac Sim <-> FastDDS <-> ROS 2 MultiRobotController -->
+        <mxCell id="e_scenes_og" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#15803d;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;" edge="1" parent="1" source="isaac_scenes" target="isaac_omnigraph">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_cam_og" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16a34a;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="isaac_cameras" target="isaac_omnigraph">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_og_fastdds" value="/tf, /clock&lt;br&gt;joint_states" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#15803d;strokeWidth=2.5;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#15803d;fontFamily=Helvetica;" edge="1" parent="1" source="isaac_omnigraph" target="br_fastdds">
+          <mxGeometry x="0.05" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="300" y="1025" />
+              <mxPoint x="490" y="1025" />
+              <mxPoint x="490" y="740" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_fastdds_ctrl" value="50 Hz&lt;br&gt;DDS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d97706;strokeWidth=2.5;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#b45309;fontFamily=Helvetica;fontStyle=1;" edge="1" parent="1" source="br_fastdds" target="multi_ctrl">
+          <mxGeometry x="-0.05" y="15" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="720" y="740" />
+              <mxPoint x="720" y="848" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_fastdds_watch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d97706;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" edge="1" parent="1" source="br_fastdds" target="br_watchdog">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Bridge <-> WSL2 ROS 2 -->
+        <mxCell id="e_rosbridge_vla" value="/gemini/action" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4338ca;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;fontSize=10;fontColor=#4338ca;fontFamily=Helvetica;" edge="1" parent="1" source="br_rosbridge" target="vla_node">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="208" />
+              <mxPoint x="720" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_wslspawn_vla" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d97706;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="br_wsl_spawn" target="vla_node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ATAMP Closed-Loop Pipeline (3A -> 3B -> 3C -> Write-Back) -->
+        <mxCell id="e_cloud_vla" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4338ca;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;" edge="1" parent="1" source="gemini_cloud" target="vla_node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_router_cloud" value="Escalate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4338ca;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;fontColor=#4338ca;fontFamily=Helvetica;" edge="1" parent="1" source="model_router" target="gemini_cloud">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_vla_dag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4338ca;strokeWidth=1.5;startArrow=block;startFill=1;endArrow=block;endFill=1;" edge="1" parent="1" source="vla_node" target="dag_mon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_vla_shield" value="Plan (DAG)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=10;fontColor=#0f766e;fontFamily=Helvetica;fontStyle=1;" edge="1" parent="1" source="vla_node" target="safety_gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_shield_wb" value="Reject" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#dc2626;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#dc2626;fontFamily=Helvetica;" edge="1" parent="1" source="safety_gate" target="writeback_loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_wb_vla" value="Repair Hints" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#dc2626;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;fontSize=10;fontColor=#dc2626;fontFamily=Helvetica;" edge="1" parent="1" source="writeback_loop" target="vla_node">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1195" y="445" />
+              <mxPoint x="1011" y="445" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_shield_rcpsp" value="Verified" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0f766e;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=10;fontColor=#0f766e;fontFamily=Helvetica;fontStyle=1;" edge="1" parent="1" source="safety_gate" target="rcpsp_sched">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_rcpsp_ctrl" value="Wavefront Dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=10;fontColor=#1d4ed8;fontFamily=Helvetica;fontStyle=1;" edge="1" parent="1" source="rcpsp_sched" target="multi_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ctrl_recovery" value="Fault Telemetry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ea580c;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;fontSize=10;fontColor=#c2410c;fontFamily=Helvetica;" edge="1" parent="1" source="multi_ctrl" target="fault_recovery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_recovery_rcpsp" value="0-Token Splice" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ea580c;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;fontColor=#c2410c;fontFamily=Helvetica;" edge="1" parent="1" source="fault_recovery" target="rcpsp_sched">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mujoco_ctrl" value="Parity /clock, /tf, joint_states" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ea580c;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=10;fontColor=#c2410c;fontFamily=Helvetica;" edge="1" parent="1" source="mujoco_sim" target="multi_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_vision_vla" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="vision_node" target="vla_node">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1345" y="848" />
+              <mxPoint x="1345" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Zone 3 <-> Zone 4 Connections -->
+        <mxCell id="e_vla_rosbus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ca8a04;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="z3a_bg" target="ros_bus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ctrl_rosbus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ca8a04;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="z3c_bg" target="ros_bus">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1375" y="885" />
+              <mxPoint x="1375" y="326" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_gate_registry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0f766e;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="z3b_bg" target="ws_registry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_sched_bench" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#a16207;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="z3b_bg" target="benchmarks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
